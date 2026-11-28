@@ -74,7 +74,7 @@ html,body{margin:0!important;padding:0!important}
 body{display:block!important;min-height:100vh;overflow-x:hidden}
 body>header{display:block!important;position:sticky!important;top:0!important;margin:0!important}
 body>.drawer-backdrop[hidden],body>.buy-modal[hidden]{display:none!important}
-body>.category-drawer{position:fixed!important}
+body>.drawer-backdrop{position:fixed!important;z-index:1000!important;inset:0!important}body>.category-drawer{position:fixed!important;z-index:1001!important;top:0!important;left:0!important;bottom:0!important;max-height:100dvh;overflow-y:auto;transform:translateX(-105%);pointer-events:none}body>.category-drawer.open{transform:translateX(0)!important;pointer-events:auto!important}
 body>main{display:block!important;position:relative!important;margin:0!important;padding:0!important;inset:auto!important}
 body>main>.hero{display:block!important;position:relative!important;margin:0!important;top:0!important;inset:auto!important;min-height:0!important;padding:86px 0 82px!important}
 
@@ -131,6 +131,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 
 (function(){
  const grid=document.getElementById('product-grid');
+ grid.addEventListener('animationend',event=>{if(event.target.matches('.product-card.pose-arrive')&&event.animationName==='product-pose-arrive')event.target.classList.remove('pose-arrive');});
  const searchInput=document.getElementById('product-search');
  const clearButton=document.getElementById('clear-search');
  const categoryList=document.getElementById('category-list');
