@@ -69,6 +69,10 @@ main{margin:0!important;padding:0!important}
 footer{background:rgba(255,245,244,.96)!important}
 
 
+
+/* Reliable product-card pop-out fallback for pointer and keyboard users */
+@media (hover:hover) and (pointer:fine){.cards .product-card:hover{position:relative;z-index:8;transform:translateY(-16px) scale(1.055) rotate(.35deg);box-shadow:0 30px 65px #392d3538,0 8px 22px #e77e9d25!important}}
+.cards .product-card:focus-within{position:relative;z-index:8;transform:translateY(-10px) scale(1.025);box-shadow:0 24px 50px #392d3530!important}
 /* Emergency layout guard: keep the hero directly under the navigation */
 html,body{margin:0!important;padding:0!important}
 body{display:block!important;min-height:100vh;overflow-x:hidden}
