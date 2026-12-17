@@ -7,6 +7,20 @@ media_folder: "images/uploads"
 public_folder: "/images/uploads"
 
 collections:
+  - name: "store-settings"
+    label: "Store Settings"
+    files:
+      - name: "product-description"
+        label: "Reusable Product Description"
+        file: "data/product-description.json"
+        fields:
+          - { label: "Intro text", name: "intro", widget: "text" }
+          - { label: "What's included heading", name: "included_heading", widget: "string" }
+          - { label: "Format information", name: "format_info", widget: "text" }
+          - { label: "Perfect for", name: "perfect_for", widget: "text" }
+          - { label: "Customization note", name: "customization_note", widget: "text" }
+          - { label: "Closing line", name: "closing", widget: "string" }
+
   - name: "categories"
     label: "Categories"
     folder: "data/categories"
@@ -51,7 +65,7 @@ collections:
             summary: "{{fields.name}}"
             fields:
               - { label: "Product name", name: "name", widget: "string" }
-              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Extra product note (optional)", name: "extra_description", widget: "text", required: false, hint: "Only add details that are unique to this product. The reusable description template is managed once under Store Settings." }
               - { label: "Adhesive Stickers Price (PKR)", name: "price", widget: "string", required: false, hint: "Price for ready-to-use self-adhesive stickers. Existing product prices remain here." }
               - { label: "Non-Adhesive Paper Cutouts Price (PKR)", name: "paper_price", widget: "string", required: false, hint: "Separate price for printed paper cutouts without adhesive backing. Enter a price to enable this option on the product page." }
               - label: "Product pictures"
