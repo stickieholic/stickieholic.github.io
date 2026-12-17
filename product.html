@@ -49,6 +49,9 @@ header{background:rgba(255,248,248,.92)!important;backdrop-filter:blur(12px)}
 footer{background:rgba(255,248,248,.9)!important}
 @media(max-width:760px){body{background-attachment:scroll!important;background-position:center top!important}.layout{padding:20px!important}}
 
+
+/* Product format selector */
+.format-options{display:grid;gap:10px;margin:22px 0 14px}.format-option{display:block;width:100%;text-align:left;padding:15px 17px;border:1.5px solid #edc6d3;border-radius:17px;background:#fffafc;color:#633d4d;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}.format-option.selected{border-color:#d95d88;background:#fff0f5;box-shadow:0 6px 18px #c9477815}.format-option:disabled{opacity:.55;cursor:not-allowed}.format-option strong{display:block;font-size:.98rem}.format-option small{display:block;margin-top:5px;color:#896b78;line-height:1.5}.format-option .format-price{display:block;margin-top:8px;color:#b04d73;font-weight:900}.format-heading{margin:0 0 9px;color:#71364c;font-weight:850}.price{margin:14px 0 18px!important}.format-unavailable{font-size:.78rem;color:#9a7b87;margin-top:5px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet"></head>
 <body>
@@ -84,8 +87,24 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt
   setMeta('property','og:title',metaTitle);
   setMeta('property','og:description',metaDescription);
   const imageAlt=String(product.image_alt||product.name||'Stickieholic product').trim();
+  const adhesivePrice=Number(product.price||0);
+  const paperPrice=Number(product.paper_price||0);
+  const hasPaperPrice=String(product.paper_price??'').trim()!==''&&Number.isFinite(paperPrice)&&paperPrice>0;
   const message=encodeURIComponent('Hi Stickieholic! I would like to order '+product.name+'. Please guide me with the next steps.');
-  content.innerHTML='<div class="layout"><div>'+(pictures.length?'<div class="gallery-stage"><img id="main-photo" class="main-photo" src="'+esc(pictures[0])+'" alt="'+esc(imageAlt)+'"><button class="slide-arrow prev" id="prev-photo" type="button" aria-label="Previous image">‹</button><button class="slide-arrow next" id="next-photo" type="button" aria-label="Next image">›</button></div><div class="thumbs">'+pictures.map((src,i)=>'<img class="thumb '+(i===0?'active':'')+'" src="'+esc(src)+'" alt="'+esc(imageAlt+' - image '+(i+1))+'" data-index="'+i+'">').join('')+'</div>':'<div class="empty">No product pictures uploaded yet.</div>')+'</div><section class="info"><span class="kicker">'+esc(product.category||'Stickieholic collection')+'</span><h1>'+esc(product.name)+'</h1>'+(product.price?'<div class="price">Rs. '+esc(product.price)+'</div>':'')+'<div class="description">'+esc(description)+'</div><div class="actions"><button class="btn cart-add" type="button" data-add-to-cart data-name="'+esc(product.name)+'" data-price="'+esc(product.price||0)+'" data-image="'+esc(pictures[0]||'')+'">Add to cart +</button><a class="btn secondary" href="./cart.html">View cart 🛒</a></div><p class="note">Need help? Contact us on WhatsApp for product and delivery details.</p></section></div>';
+  content.innerHTML='<div class="layout"><div>'+(pictures.length?'<div class="gallery-stage"><img id="main-photo" class="main-photo" src="'+esc(pictures[0])+'" alt="'+esc(imageAlt)+'"><button class="slide-arrow prev" id="prev-photo" type="button" aria-label="Previous image">‹</button><button class="slide-arrow next" id="next-photo" type="button" aria-label="Next image">›</button></div><div class="thumbs">'+pictures.map((src,i)=>'<img class="thumb '+(i===0?'active':'')+'" src="'+esc(src)+'" alt="'+esc(imageAlt+' - image '+(i+1))+'" data-index="'+i+'">').join('')+'</div>':'<div class="empty">No product pictures uploaded yet.</div>')+'</div><section class="info"><span class="kicker">'+esc(product.category||'Stickieholic collection')+'</span><h1>'+esc(product.name)+'</h1>'+'<h3 class="format-heading">Choose your preferred type</h3><div class="format-options" role="group" aria-label="Choose sticker type"><button type="button" class="format-option selected" data-format="adhesive" aria-pressed="true"><strong>Adhesive Stickers</strong><small>Ready-to-use stickers with adhesive backing. Peel and stick.</small><span class="format-price">Rs. '+adhesivePrice.toLocaleString('en-PK')+'</span></button><button type="button" class="format-option" data-format="paper" aria-pressed="false" '+(hasPaperPrice?'':'disabled')+'><strong>Non-Adhesive Paper Cutouts</strong><small>Printed paper cutouts without adhesive backing. Ideal for journaling and DIY crafts.</small><span class="format-price">'+(hasPaperPrice?'Rs. '+paperPrice.toLocaleString('en-PK'):'Price not set yet')+'</span>'+(hasPaperPrice?'':'<span class="format-unavailable">This option will be available once its price is added.</span>')+'</button></div><div class="price" id="selected-price">Rs. '+adhesivePrice.toLocaleString('en-PK')+'</div><div class="description">'+esc(description)+'</div><div class="actions"><button class="btn cart-add" type="button" data-add-to-cart data-name="'+esc(product.name)+'" data-price="'+adhesivePrice+'" data-option="Adhesive Stickers" data-image="'+esc(pictures[0]||'')+'">Add to cart +</button><a class="btn secondary" href="./cart.html">View cart 🛒</a></div><p class="note">Need help? Contact us on WhatsApp for product and delivery details.</p></section></div>';
+  const formatButtons=document.querySelectorAll('[data-format]');
+  const selectedPrice=document.getElementById('selected-price');
+  const cartButton=content.querySelector('[data-add-to-cart]');
+  formatButtons.forEach(option=>option.addEventListener('click',()=>{
+   if(option.disabled)return;
+   const isPaper=option.dataset.format==='paper';
+   const chosenPrice=isPaper?paperPrice:adhesivePrice;
+   const chosenLabel=isPaper?'Non-Adhesive Paper Cutouts':'Adhesive Stickers';
+   formatButtons.forEach(item=>{const active=item===option;item.classList.toggle('selected',active);item.setAttribute('aria-pressed',String(active));});
+   selectedPrice.textContent='Rs. '+chosenPrice.toLocaleString('en-PK');
+   cartButton.dataset.price=String(chosenPrice);
+   cartButton.dataset.option=chosenLabel;
+  }));
   let currentIndex=0;
   const showPicture=index=>{if(!pictures.length)return;currentIndex=(index+pictures.length)%pictures.length;document.getElementById('main-photo').src=pictures[currentIndex];document.querySelectorAll('.thumb').forEach((item,i)=>item.classList.toggle('active',i===currentIndex));};
   document.querySelectorAll('.thumb').forEach(thumb=>thumb.addEventListener('click',()=>showPicture(Number(thumb.dataset.index))));
