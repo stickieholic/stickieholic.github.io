@@ -52,7 +52,8 @@ collections:
             fields:
               - { label: "Product name", name: "name", widget: "string" }
               - { label: "Description", name: "description", widget: "text" }
-              - { label: "Price (PKR)", name: "price", widget: "string", required: false }
+              - { label: "Adhesive Stickers Price (PKR)", name: "price", widget: "string", required: false, hint: "Price for ready-to-use self-adhesive stickers. Existing product prices remain here." }
+              - { label: "Non-Adhesive Paper Cutouts Price (PKR)", name: "paper_price", widget: "string", required: false, hint: "Separate price for printed paper cutouts without adhesive backing. Enter a price to enable this option on the product page." }
               - label: "Product pictures"
                 name: "images"
                 widget: "list"
