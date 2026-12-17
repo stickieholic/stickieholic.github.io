@@ -269,14 +269,14 @@ document.getElementById('year').textContent=new Date().getFullYear();
  const buyInstagramText=document.getElementById('buy-instagram-text');
  const buyInstagramStatus=document.getElementById('buy-instagram-status');
  let selectedBuyProduct=null;
- const makeBuyMessage=product=>'Hi Stickieholic! I would like to order:\n\nProduct: '+product.name+'\nPrice: Rs. '+Number(product.price||0).toLocaleString('en-PK')+'\n\nPlease confirm availability, delivery charges and next steps. Thank you!';
+ const makeBuyMessage=product=>'Hi Stickieholic! I would like to order:\n\nProduct: '+product.name+'\nType: '+(product.option||'Adhesive Stickers')+'\nPrice: Rs. '+Number(product.price||0).toLocaleString('en-PK')+'\n\nPlease confirm availability, delivery charges and next steps. Thank you!';
  function closeBuyModal(){buyModal.hidden=true;document.body.style.overflow='';buyInstagramHelp.classList.remove('show');}
  grid.addEventListener('click',event=>{
   const button=event.target.closest('[data-buy-now]');
   if(!button)return;
-  selectedBuyProduct={name:button.dataset.name||'Sticker product',price:Number(button.dataset.price||0)};
+  selectedBuyProduct={name:button.dataset.name||'Sticker product',price:Number(button.dataset.price||0),option:'Adhesive Stickers'};
   const message=makeBuyMessage(selectedBuyProduct);
-  buyProductLabel.textContent=selectedBuyProduct.name+' · Rs. '+selectedBuyProduct.price.toLocaleString('en-PK');
+  buyProductLabel.textContent=selectedBuyProduct.name+' · Adhesive Stickers · Rs. '+selectedBuyProduct.price.toLocaleString('en-PK');
   buyWhatsapp.href='https://wa.me/923132999127?text='+encodeURIComponent(message);
   buyInstagramHelp.classList.remove('show');
   buyModal.hidden=false;
