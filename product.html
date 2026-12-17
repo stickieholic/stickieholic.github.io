@@ -77,7 +77,12 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt
   const product=products.find(item=>item.name===requested);
   if(!product){content.innerHTML='<div class="empty"><h2>Product not found</h2><a class="back" href="./#collections">Back to collections</a></div>';return;}
   const pictures=Array.isArray(product.images)?product.images.map(item=>typeof item==='string'?item:(item&&item.image)||'').filter(Boolean):(product.image?[product.image]:[]);
-  const description=String(product.description||'Product details coming soon.').replace(/\\r/g,'');
+  let template={intro:"A little something to add personality to your everyday favourites.",included_heading:"Product Details",format_info:"Choose between ready-to-use adhesive stickers or non-adhesive paper cutouts for your own journaling and DIY projects.",perfect_for:"Journals, scrapbooks, planners, notebooks, laptop covers, phone cases, creative projects and thoughtful gifts.",customization_note:"Looking for a different theme or colour palette? Get in touch to ask about custom designs.",closing:"A little sticker magic, made to match your style!"};
+  try{const templateResponse=await fetch('./data/product-description.json?cache='+Date.now());if(templateResponse.ok)template={...template,...await templateResponse.json()};}catch(_){}
+  const sourceDescription=String(product.description||'');
+  const countMatch=(product.name+' '+sourceDescription).match(/(?:\b(\d{1,3})\s*(?:unique\s*)?(?:individual\s*)?(?:pcs?|pieces|stickers)\b|\b(\d{1,3})\s*[-–]\s*piece\b)/i);
+  const pieceCount=countMatch?(countMatch[1]||countMatch[2])+' pieces':'As shown in product title';
+  const description=[template.intro,template.included_heading+'\n'+'Design: '+product.name+'\nQuantity: '+pieceCount,template.format_info,'Perfect for\n'+template.perfect_for,template.customization_note,product.extra_description||'',template.closing].filter(Boolean).join('\n\n');
   const metaTitle=String(product.seo_title||product.name+' | Stickieholic').trim();
   const metaDescription=String(product.seo_description||description.replace(/[#*_>\\-]/g,' ').replace(/\\s+/g,' ').trim().slice(0,160)).trim();
   document.title=metaTitle;
