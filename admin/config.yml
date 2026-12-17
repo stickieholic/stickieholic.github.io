@@ -7,3 +7,75 @@ media_folder: "images/uploads"
 public_folder: "/images/uploads"
 
 collections:
+  - name: "categories"
+    label: "Categories"
+    folder: "data/categories"
+    identifier_field: "name"
+    create: true
+    slug: "{{slug}}"
+    extension: "json"
+    format: "json"
+    fields:
+      - { label: "Category name", name: "name", widget: "string" }
+      - { label: "Description (optional)", name: "description", widget: "text", required: false }
+
+  - name: "subcategories"
+    label: "Subcategories"
+    folder: "data/subcategories"
+    identifier_field: "name"
+    create: true
+    slug: "{{slug}}"
+    extension: "json"
+    format: "json"
+    fields:
+      - { label: "Subcategory name", name: "name", widget: "string" }
+      - label: "Parent category"
+        name: "category"
+        widget: "relation"
+        collection: "categories"
+        search_fields: ["name"]
+        value_field: "name"
+        display_fields: ["name"]
+      - { label: "Description (optional)", name: "description", widget: "text", required: false }
+
+  - name: "catalog"
+    label: "Product catalogue"
+    files:
+      - name: "products"
+        label: "Products"
+        file: "data/products.json"
+        fields:
+          - name: "products"
+            label: "Products"
+            widget: "list"
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Product name", name: "name", widget: "string" }
+              - { label: "Quantity (number of individual stickers)", name: "quantity", widget: "string", hint: "Enter only the number, e.g. 15. The product description is generated automatically." }
+              - { label: "Adhesive Stickers Price (PKR)", name: "price", widget: "string", required: false, hint: "Price for ready-to-use self-adhesive stickers. Existing product prices remain here." }
+              - { label: "Non-Adhesive Paper Cutouts Price (PKR)", name: "paper_price", widget: "string", required: false, hint: "Separate price for printed paper cutouts without adhesive backing. Enter a price to enable this option on the product page." }
+              - label: "Product pictures"
+                name: "images"
+                widget: "list"
+                required: false
+                field: { label: "Picture", name: "image", widget: "image" }
+              - label: "Category"
+                name: "category"
+                widget: "relation"
+                collection: "categories"
+                search_fields: ["name"]
+                value_field: "name"
+                display_fields: ["name"]
+                required: true
+              - label: "Subcategory"
+                name: "subcategory"
+                widget: "relation"
+                collection: "subcategories"
+                search_fields: ["name"]
+                value_field: "name"
+                display_fields: ["name", "category"]
+                required: false
+              - { label: "SEO Meta Title", name: "seo_title", widget: "string", required: false, hint: "Google search title; aim for about 50–60 characters." }
+              - { label: "SEO Meta Description", name: "seo_description", widget: "text", required: false, hint: "Short search-result summary; aim for about 150–160 characters." }
+              - { label: "Image Alt Text", name: "image_alt", widget: "string", required: false, hint: "Describe the product image for accessibility and image search." }
+              - { label: "Featured", name: "featured", widget: "boolean", default: false }
