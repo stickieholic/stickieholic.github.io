@@ -52,6 +52,7 @@ collections:
             fields:
               - { label: "Product name", name: "name", widget: "string" }
               - { label: "Quantity (number of individual stickers)", name: "quantity", widget: "string", hint: "Enter only the number, e.g. 15. The product description is generated automatically." }
+              - { label: "Product Description (optional)", name: "custom_description", widget: "text", required: false, hint: "Add a custom description for gift packs, Tabaruk, or any product. Leave blank to use the automatic sticker description." }
               - { label: "Adhesive Stickers Price (PKR)", name: "price", widget: "string", required: false, hint: "Price for ready-to-use self-adhesive stickers. Existing product prices remain here." }
               - { label: "Non-Adhesive Paper Cutouts Price (PKR)", name: "paper_price", widget: "string", required: false, hint: "Separate price for printed paper cutouts without adhesive backing. Enter a price to enable this option on the product page." }
               - label: "Product pictures"
