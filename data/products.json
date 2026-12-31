@@ -416,12 +416,9 @@
     },
     {
       "image_alt": "Tabaruk gift pack featuring a bracelet, heart-shaped chocolate, greeting card, two stickers and a customizable number strip, priced at Rs. 150. ❤️",
-      "price": "150",
-      "quantity": "1",
       "name": "Tabaruk Gift Pack ❤️",
       "custom_description": "A beautiful little Tabaruk pack, thoughtfully prepared with love and care. Each pack includes:\n\n* 1 Beaded Bracelet\n* 1 Heart-Shaped Chocolate\n* 1 Greeting Card\n* 2 Stickers\n* 1 Number Strip of Your Choice\n\n**Price: Rs. 150 per pack**\n\n### Custom Orders Available\nNeed Tabaruk packs for a Majlis, Jashan, wedding, or any special event? We also offer customized Tabaruk orders to match your event and preferences.\n\n**Bulk Order Policy:** Since Tabaruk orders are usually prepared in bulk, advance payment is required to confirm your order.\n\nMake your special occasions a little more memorable with our beautifully packed Tabaruk! ❤️",
       "featured": true,
-      "paper_price": "150",
       "seo_title": "Tabaruk Gift Pack – Custom Event Favours | Stickieholic",
       "images": [
         "/images/uploads/packaged-tabaruk-bracelet-collection.png",
@@ -429,7 +426,9 @@
         "/images/uploads/colorful-packaged-charm-bracelet-display.png"
       ],
       "seo_description": "Shop our Tabaruk Gift Pack for Rs. 150, including a bracelet, heart chocolate, card, 2 stickers and a number strip. Custom and bulk orders available for events.",
-      "category": "Tabarruk"
+      "category": "Tabarruk",
+      "product_type": "gift_pack",
+      "pack_price": "150"
     }
   ]
 }
