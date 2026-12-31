@@ -82,7 +82,8 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt
    const quantityLabel=quantity+' unique '+(quantity===1?'sticker':'stickers');
    return 'Each sticker comes individually cut and separately, not as one complete sticker sheet.\n\nProduct Details\n\nQuantity: '+quantityLabel+'\nMaterial: Good-quality glossy paper\nFinish: Smooth and shiny finish\nPrint Quality: Good-quality printing with beautiful details\nSticker Type: Individually pre-cut stickers\nApplication: Ready to stick – no additional cutting required\n\n🎨 Customization Details\n\nLooking for stickers inspired by another theme, album or a specific aesthetic? We also offer customized sticker designs according to your preferences!\n\n💰 Price & Quantity\n\nPrice: Rs. '+Number(currentPrice||0).toLocaleString('en-PK')+'\nBundle Size: '+quantity+' individually cut '+(quantity===1?'sticker':'stickers')+'\n\nMake your collection unforgettable with a little '+product.name+' magic! ✨';
   };
-  const description=makeDescription(product.price);
+  const customDescription=String(product.custom_description||'').trim();
+  const description=customDescription||makeDescription(product.price);
   const metaTitle=String(product.seo_title||product.name+' | Stickieholic').trim();
   const metaDescription=String(product.seo_description||description.replace(/[#*_>\\-]/g,' ').replace(/\\s+/g,' ').trim().slice(0,160)).trim();
   document.title=metaTitle;
@@ -119,7 +120,7 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt
    const chosenLabel=isPaper?'Non-Adhesive Paper Cutouts':'Adhesive Stickers';
    formatButtons.forEach(item=>{const active=item===option;item.classList.toggle('selected',active);item.setAttribute('aria-pressed',String(active));});
    selectedPrice.textContent='Rs. '+chosenPrice.toLocaleString('en-PK');
-   descriptionElement.textContent=makeDescription(chosenPrice);
+   if(!customDescription)descriptionElement.textContent=makeDescription(chosenPrice);
    cartButton.dataset.price=String(chosenPrice);
    cartButton.dataset.option=chosenLabel;
   }));
