@@ -5,9 +5,10 @@
  const money=value=>'Rs. '+Number(value||0).toLocaleString('en-PK');
  const add=(product)=>{
   const items=read();
-  const normalized={...product,option:product.option||'Adhesive Stickers'};
-  const found=items.find(item=>item.name===normalized.name&&(item.option||'Adhesive Stickers')===normalized.option);
-  if(found)found.quantity+=1;else items.push({...normalized,quantity:1});
+  const normalized={...product,product_type:product.product_type||'sticker',option:product.product_type==='gift_pack'?'':(product.option||'Adhesive Stickers')};
+  const found=items.find(item=>item.name===normalized.name&&(item.product_type||'sticker')===normalized.product_type&&(item.option||'')===normalized.option);
+  const addedQuantity=Math.max(1,Math.floor(Number(product.quantity)||1));
+  if(found)found.quantity+=addedQuantity;else items.push({...normalized,quantity:addedQuantity});
   save(items);return items;
  };
  const count=()=>read().reduce((sum,item)=>sum+Number(item.quantity||0),0);
@@ -85,9 +86,9 @@
  document.addEventListener('click',event=>{
   const button=event.target.closest('[data-add-to-cart]');
   if(!button)return;
-  const product={name:button.dataset.name||'Sticker product',price:Number(button.dataset.price||0),image:button.dataset.image||'',option:button.dataset.option||'Adhesive Stickers'};
+  const product={name:button.dataset.name||'Sticker product',price:Number(button.dataset.price||0),image:button.dataset.image||'',product_type:button.dataset.productType||'sticker',option:button.dataset.option||'',quantity:button.dataset.quantity||1};
   add(product);
-  flyStickerToCart(button,product);
+  if(product.product_type!=='gift_pack')flyStickerToCart(button,product);
   const old=button.textContent;button.textContent='Added ✓';button.classList.add('added');
   setTimeout(()=>{button.textContent=old;button.classList.remove('added')},1200);
   updateBadges();
