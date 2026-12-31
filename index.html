@@ -211,12 +211,14 @@ document.getElementById('year').textContent=new Date().getFullYear();
    const image=pictures.length?'<div class="product-gallery"><img class="product-photo" src="'+esc(pictures[0])+'" alt="'+esc(product.image_alt||product.name)+'" loading="lazy"></div>':'<div class="card-art bgpink">🎀✨</div>';
    const description=String(product.description||'').replace(/[#*_>\-]/g,' ').replace(/\s+/g,' ').trim();
    const shortDescription=description.length>180?description.slice(0,177)+'…':description;
-   const price=product.price?'<div class="product-price">Rs. '+esc(product.price)+'</div>':'';
+   const isGiftPack=product.product_type==='gift_pack';
+   const displayPrice=isGiftPack?(product.pack_price||product.price):product.price;
+   const price=displayPrice?'<div class="product-price">Rs. '+esc(displayPrice)+(isGiftPack?' / pack':'')+'</div>':'';
    const detailsUrl='product.html?product='+encodeURIComponent(product.name||'');
    const category=getCategory(product);
    const productName=product.name||'Sticker product';
    const isFavorite=favorites.has(productName);
-   return '<article class="card product-card pose-arrive" style="--card-index:'+index+'"><a class="product-details-link" href="'+detailsUrl+'">'+image+'<span class="product-category-tag">'+esc(category.label)+'</span><h3>'+esc(product.name||'Sticker design')+'</h3><p>'+esc(shortDescription)+'</p>'+price+'</a><button class="favorite-button" type="button" data-favorite="'+esc(productName)+'" aria-label="'+(isFavorite?'Remove '+esc(productName)+' from favourites':'Add '+esc(productName)+' to favourites')+'" aria-pressed="'+String(isFavorite)+'" title="'+(isFavorite?'Remove from favourites':'Add to favourites')+'"><span aria-hidden="true">'+(isFavorite?'♥':'♡')+'</span></button><div class="product-actions"><button class="buy-now" type="button" data-buy-now data-name="'+esc(product.name||'Sticker product')+'" data-price="'+esc(product.price||0)+'">Buy Now</button><button class="add-cart" type="button" data-add-to-cart data-name="'+esc(product.name||'Sticker product')+'" data-price="'+esc(product.price||0)+'" data-image="'+esc(pictures[0]||'')+'">Add to cart +</button></div></article>';
+   return '<article class="card product-card pose-arrive" style="--card-index:'+index+'"><a class="product-details-link" href="'+detailsUrl+'">'+image+'<span class="product-category-tag">'+esc(category.label)+'</span><h3>'+esc(product.name||'Sticker design')+'</h3><p>'+esc(shortDescription)+'</p>'+price+'</a><button class="favorite-button" type="button" data-favorite="'+esc(productName)+'" aria-label="'+(isFavorite?'Remove '+esc(productName)+' from favourites':'Add '+esc(productName)+' to favourites')+'" aria-pressed="'+String(isFavorite)+'" title="'+(isFavorite?'Remove from favourites':'Add to favourites')+'"><span aria-hidden="true">'+(isFavorite?'♥':'♡')+'</span></button><div class="product-actions"><button class="buy-now" type="button" data-buy-now data-name="'+esc(product.name||'Sticker product')+'" data-price="'+esc(displayPrice||0)+'" data-product-type="'+(isGiftPack?'gift_pack':'sticker')+'">Buy Now</button><button class="add-cart" type="button" data-add-to-cart data-name="'+esc(product.name||'Sticker product')+'" data-price="'+esc(displayPrice||0)+'" data-product-type="'+(isGiftPack?'gift_pack':'sticker')+'" data-option="'+(isGiftPack?'':'Adhesive Stickers')+'" data-image="'+esc(pictures[0]||'')+'">Add to cart +</button></div></article>';
   }).join('');
  }
  grid.addEventListener('click',event=>{
@@ -269,14 +271,14 @@ document.getElementById('year').textContent=new Date().getFullYear();
  const buyInstagramText=document.getElementById('buy-instagram-text');
  const buyInstagramStatus=document.getElementById('buy-instagram-status');
  let selectedBuyProduct=null;
- const makeBuyMessage=product=>'Hi Stickieholic! I would like to order:\n\nProduct: '+product.name+'\nType: '+(product.option||'Adhesive Stickers')+'\nPrice: Rs. '+Number(product.price||0).toLocaleString('en-PK')+'\n\nPlease confirm availability, delivery charges and next steps. Thank you!';
+ const makeBuyMessage=product=>'Hi Stickieholic! I would like to order:\n\nProduct: '+product.name+(product.product_type==='gift_pack'?'\nPrice: Rs. '+Number(product.price||0).toLocaleString('en-PK')+' per pack\nQuantity: I would like to confirm the quantity with you.':'\nType: '+(product.option||'Adhesive Stickers')+'\nPrice: Rs. '+Number(product.price||0).toLocaleString('en-PK'))+'\n\nPlease confirm availability, delivery charges and next steps. Thank you!';
  function closeBuyModal(){buyModal.hidden=true;document.body.style.overflow='';buyInstagramHelp.classList.remove('show');}
  grid.addEventListener('click',event=>{
   const button=event.target.closest('[data-buy-now]');
   if(!button)return;
-  selectedBuyProduct={name:button.dataset.name||'Sticker product',price:Number(button.dataset.price||0),option:'Adhesive Stickers'};
+  selectedBuyProduct={name:button.dataset.name||'Sticker product',price:Number(button.dataset.price||0),product_type:button.dataset.productType||'sticker',option:'Adhesive Stickers'};
   const message=makeBuyMessage(selectedBuyProduct);
-  buyProductLabel.textContent=selectedBuyProduct.name+' · Adhesive Stickers · Rs. '+selectedBuyProduct.price.toLocaleString('en-PK');
+  buyProductLabel.textContent=selectedBuyProduct.name+(selectedBuyProduct.product_type==='gift_pack'?' · Rs. '+selectedBuyProduct.price.toLocaleString('en-PK')+' per pack':' · Adhesive Stickers · Rs. '+selectedBuyProduct.price.toLocaleString('en-PK'));
   buyWhatsapp.href='https://wa.me/923132999127?text='+encodeURIComponent(message);
   buyInstagramHelp.classList.remove('show');
   buyModal.hidden=false;
