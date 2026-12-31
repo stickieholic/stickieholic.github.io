@@ -51,10 +51,19 @@ collections:
             summary: "{{fields.name}}"
             fields:
               - { label: "Product name", name: "name", widget: "string" }
-              - { label: "Quantity (number of individual stickers)", name: "quantity", widget: "string", hint: "Enter only the number, e.g. 15. The product description is generated automatically." }
+              - label: "Product Type"
+                name: "product_type"
+                widget: "select"
+                options:
+                  - { label: "Sticker Product", value: "sticker" }
+                  - { label: "Gift Pack / Tabaruk", value: "gift_pack" }
+                default: "sticker"
+                hint: "Choose Gift Pack for Tabaruk, gift boxes and event favours. Gift packs have one price per pack; customers choose their order quantity."
+              - { label: "Quantity (number of individual stickers)", name: "quantity", widget: "string", required: false, hint: "Number of stickers in this product. Sticker products only.", condition: { field: "product_type", value: "sticker" } }
               - { label: "Product Description (optional)", name: "custom_description", widget: "text", required: false, hint: "Add a custom description for gift packs, Tabaruk, or any product. Leave blank to use the automatic sticker description." }
-              - { label: "Adhesive Stickers Price (PKR)", name: "price", widget: "string", required: false, hint: "Price for ready-to-use self-adhesive stickers. Existing product prices remain here." }
-              - { label: "Non-Adhesive Paper Cutouts Price (PKR)", name: "paper_price", widget: "string", required: false, hint: "Separate price for printed paper cutouts without adhesive backing. Enter a price to enable this option on the product page." }
+              - { label: "Adhesive Stickers Price (PKR)", name: "price", widget: "string", required: false, hint: "Price for ready-to-use self-adhesive stickers.", condition: { field: "product_type", value: "sticker" } }
+              - { label: "Non-Adhesive Paper Cutouts Price (PKR)", name: "paper_price", widget: "string", required: false, hint: "Separate price for printed paper cutouts without adhesive backing.", condition: { field: "product_type", value: "sticker" } }
+              - { label: "Price Per Pack (PKR)", name: "pack_price", widget: "string", required: false, hint: "Price for ONE gift pack. Customers choose how many packs to order.", condition: { field: "product_type", value: "gift_pack" } }
               - label: "Product pictures"
                 name: "images"
                 widget: "list"
